@@ -515,8 +515,19 @@ document.getElementById('orderForm').addEventListener('submit',function(e){
   const notes = document.getElementById('notes').value;
 
   const total = price * quantity;
-  const deposit = total * 0.70;
-  const balance = total * 0.30;
+const serviceFee = total * 0.15;
+const shipping = 0;
+
+const amountToPayNow = total;
+const amountToPayOnArrival = serviceFee + shipping;
+
+result.innerHTML = `
+  <p>Pri pwodwi a: $${total.toFixed(2)}</p>
+  <p>Peman davans (100%): $${amountToPayNow.toFixed(2)}</p>
+  <p>Frè sèvis (15%): $${serviceFee.toFixed(2)}</p>
+  <p>Shipping: Ap kalkile selon transpò a</p>
+  <p>Rès pou peye lè koli rive: $${amountToPayOnArrival.toFixed(2)} + Shipping</p>
+`;
 
   const message =
     'KÒMAND KOMANDLAKAY05%0A%0A' +
